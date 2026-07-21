@@ -1,0 +1,86 @@
+dataset:
+  name: ton_iot
+  raw_dir: data/raw/ton_iot
+  processed_dir: data/processed/ton_iot
+  processed_file: data/processed/ton_iot/ton_iot_cleaned.parquet
+output:
+  base_dir: outputs
+  models_dir: models
+run:
+  seed: 42
+  max_rows: 200000
+  chunk_size: 100000
+  n_workers: 2
+split:
+  train_ratio: 0.6
+  val_ratio: 0.2
+  test_ratio: 0.2
+  temporal: false
+cleaning:
+  missing_value_threshold: 0.5
+  near_constant_threshold: 0.99
+feature_selection:
+  enable: true
+  variance_threshold: 0.0
+  correlation_threshold: 0.95
+preprocessing:
+  scaler: robust
+models:
+  isolation_forest:
+    enable: true
+    n_estimators: 200
+    max_samples: auto
+    max_features: 1.0
+    contamination: auto
+  lof:
+    enable: true
+    n_neighbors: 20
+    metric: minkowski
+    contamination: auto
+    max_train_samples: 50000
+  ocsvm:
+    enable: false
+    kernel: rbf
+    gamma: scale
+    nu: 0.05
+    max_train_samples: 20000
+  autoencoder:
+    enable: true
+    hidden_dims:
+    - 128
+    - 64
+    bottleneck: 16
+    dropout: 0.0
+    max_epochs: 40
+    batch_size: 512
+    learning_rate: 0.001
+    weight_decay: 0.0
+    early_stopping_patience: 5
+  hybrid:
+    enable: true
+    n_estimators: 200
+    contamination: auto
+ensemble:
+  members:
+  - isolation_forest
+  - lof
+  - hybrid
+  weight_mode: manual
+  manual_weights:
+    isolation_forest: 0.2
+    lof: 0.55
+    hybrid: 0.25
+threshold:
+  method: best_f1
+  percentile: 95
+  target_fpr: 0.05
+scalability:
+  enable: false
+  row_counts:
+  - 25000
+  - 50000
+  - 100000
+  - 200000
+logging:
+  level: INFO
+  dir: outputs/logs

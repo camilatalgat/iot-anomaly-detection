@@ -1,0 +1,5 @@
+model,train_time_sec,inference_time_sec,latency_per_row_ms,rows_per_second,peak_memory_mb,model_size_bytes
+isolation_forest,3.5684,0.1619,0.009191,108797.76,1.724,2065679
+lof,2.4022,0.3981,0.022599,44249.23,11.802,3681280
+autoencoder,20.7395,0.0193,0.001095,913072.55,3.274,125831
+hybrid,3.2305,0.1828,0.010379,96346.11,2.323,1370567

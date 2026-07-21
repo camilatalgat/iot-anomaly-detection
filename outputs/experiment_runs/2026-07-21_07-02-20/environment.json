@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-07-21T02:02:20.641797+00:00",
+  "tool_version": "1.0.0",
+  "python": "3.11.9",
+  "executable": "C:\\Users\\kama\\iot_anomaly_detection\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "cpu_cores_physical": 8,
+  "cpu_cores_logical": 8,
+  "ram_total_gb": 15.42,
+  "ram_available_gb": 5.12,
+  "seed": 42,
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0",
+    "torch": "2.13.0+cpu",
+    "matplotlib": "3.11.1"
+  },
+  "device": "cpu"
+}

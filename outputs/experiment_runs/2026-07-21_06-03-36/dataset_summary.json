@@ -1,0 +1,18 @@
+{
+  "source_files": [
+    "C:\\Users\\kama\\iot_anomaly_detection\\data\\processed\\ton_iot\\ton_iot_cleaned.parquet"
+  ],
+  "total_rows_available": 88328,
+  "selected_rows": 88328,
+  "sampling_method": "preprocessed",
+  "class_counts": {
+    "train_total": 52996,
+    "train_benign": 14304,
+    "train_attack": 38692,
+    "val_benign": 4768,
+    "val_attack": 12898,
+    "test_benign": 4769,
+    "test_attack": 12897
+  },
+  "n_features_selected": 654
+}

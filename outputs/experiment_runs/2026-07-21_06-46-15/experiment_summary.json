@@ -1,0 +1,38 @@
+{
+  "run_dir": "outputs\\experiment_runs\\2026-07-21_06-46-15",
+  "dataset": "ton_iot",
+  "rows_used": 88078,
+  "n_features": 43,
+  "ensemble_threshold": 0.12247245240997959,
+  "ensemble_weights": {
+    "isolation_forest": 0.27072376878943677,
+    "lof": 0.30116642025856244,
+    "autoencoder": 0.1843297082280296,
+    "hybrid": 0.2437801027239711
+  },
+  "test_metrics_ensemble": {
+    "accuracy": 0.8910081743869209,
+    "precision": 0.8704191131808058,
+    "recall": 1.0,
+    "f1": 0.9307209352673739,
+    "specificity": 0.593134138588684,
+    "balanced_accuracy": 0.7965670692943421,
+    "mcc": 0.7185229926088821,
+    "roc_auc": 0.8780116913403725,
+    "pr_auc": 0.919389229610616,
+    "false_positive_rate": 0.406865861411316,
+    "false_negative_rate": 0.0,
+    "confusion_matrix": {
+      "tn": 2799,
+      "fp": 1920,
+      "fn": 0,
+      "tp": 12897
+    },
+    "support": {
+      "normal": 4719,
+      "attack": 12897
+    }
+  },
+  "best_single_model": "hybrid",
+  "models_dir": "models"
+}
