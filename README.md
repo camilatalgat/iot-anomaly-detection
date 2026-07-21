@@ -4,8 +4,7 @@ Anomaly detection on **real TON_IoT network-traffic** flows using classical and
 neural unsupervised detectors, an autoencoder–Isolation-Forest hybrid, and a
 weighted soft-voting ensemble. Everything runs on **CPU** — no GPU, no CUDA.
 
-> **Data honesty:** this repository ships the *complete, runnable code*. It does
-> **not** ship results. All metrics, tables and figures are computed on **your
+> **Data honesty:** this repository ships the *complete, runnable code*. This repository includes the complete runnable code, trained deployment artifacts, and the final experiment outputs. The TON_IoT dataset itself is not included and must be downloaded separately from the official source. All metrics, tables and figures are computed on **your
 > machine** from the **real dataset you download**. No synthetic data is ever
 > substituted; if the dataset is missing, the pipeline stops and prints the
 > download instructions.
@@ -38,7 +37,8 @@ raw CSVs -> load (chunked, sampled) -> clean + label-map -> Parquet
 - **One-Class SVM** (optional; disabled by default — slow on large data)
 - **Feed-forward Autoencoder** (PyTorch, CPU, trained on benign only)
 - **Hybrid** Autoencoder latent features → Isolation Forest
-- **Weighted soft-voting ensemble** (validation-chosen weights & threshold)
+- **Weighted soft-voting ensemble** (configurable manual or validation-based
+weights; threshold calibrated on the validation set)
 
 All detectors expose the same interface and emit **continuous anomaly scores
 where higher = more anomalous**; scores are normalised to `[0, 1]` before being
