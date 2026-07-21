@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Data & artefacts (kept out of version control; regenerated locally)
+data/raw/**
+!data/raw/ton_iot/.gitkeep
+data/processed/**
+outputs/logs/**
+outputs/reports/**
+outputs/metrics/**
+outputs/tables/**
+outputs/figures/**
+outputs/predictions/**
+outputs/experiment_runs/**
+models/trained/**
+models/preprocessors/**
+models/metadata/**
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,19 @@
+# Core (CPU-only). Tested with Python 3.10/3.11.
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+# CPU build of PyTorch. If pip picks a CUDA wheel, install explicitly with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+pyarrow>=12.0
+matplotlib>=3.7
+openpyxl>=3.1
+joblib>=1.3
+pyyaml>=6.0
+psutil>=5.9
+tqdm>=4.65
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+pydantic>=2.5

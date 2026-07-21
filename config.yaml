@@ -1,0 +1,3 @@
+# Convenience pointer to the active dataset configuration.
+# run_pipeline.py defaults to configs/ton_iot.yaml; override with --config.
+active_config: configs/ton_iot.yaml

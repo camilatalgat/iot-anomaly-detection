@@ -1,0 +1,98 @@
+# =====================================================================
+# TON_IoT anomaly-detection pipeline configuration.
+# All tunable behaviour lives here; Python modules read these keys and
+# never hard-code paths or hyper-parameters.
+# =====================================================================
+
+dataset:
+  name: ton_iot
+  raw_dir: data/raw/ton_iot
+  processed_dir: data/processed/ton_iot
+  processed_file: data/processed/ton_iot/ton_iot_cleaned.parquet
+
+output:
+  base_dir: outputs
+  models_dir: models
+
+run:
+  seed: 42
+  max_rows: 200000          # representative subset cap (real rows only)
+  chunk_size: 100000        # rows per CSV read chunk
+  n_workers: 2              # CPU workers for sklearn n_jobs (CPU-safe)
+
+split:
+  train_ratio: 0.6
+  val_ratio: 0.2
+  test_ratio: 0.2
+  temporal: false           # true -> time-ordered split when a timestamp exists
+
+cleaning:
+  missing_value_threshold: 0.5    # drop columns with > this fraction missing
+  near_constant_threshold: 0.99   # drop columns whose top value freq > this
+
+feature_selection:
+  enable: true
+  variance_threshold: 0.0         # drop (near-)zero-variance features
+  correlation_threshold: 0.95     # drop one of any pair correlated above this
+
+preprocessing:
+  scaler: robust                  # robust | standard
+
+models:
+  isolation_forest:
+    enable: true
+    n_estimators: 200
+    max_samples: auto
+    max_features: 1.0
+    contamination: auto
+  lof:
+    enable: true
+    n_neighbors: 20
+    metric: minkowski
+    contamination: auto
+    max_train_samples: 50000      # subsample benign train for LOF speed
+  ocsvm:
+    enable: false                 # optional: slow on large data
+    kernel: rbf
+    gamma: scale
+    nu: 0.05
+    max_train_samples: 20000
+  autoencoder:
+    enable: true
+    hidden_dims: [128, 64]
+    bottleneck: 16
+    dropout: 0.0
+    max_epochs: 40
+    batch_size: 512
+    learning_rate: 0.001
+    weight_decay: 0.0
+    early_stopping_patience: 5
+  hybrid:
+    enable: true                  # Autoencoder latent -> Isolation Forest
+    n_estimators: 200
+    contamination: auto
+
+
+ensemble:
+  members:
+    - isolation_forest
+    - lof
+    - hybrid
+  weight_mode: manual
+  manual_weights:
+    isolation_forest: 0.20
+    lof: 0.55
+    hybrid: 0.25
+
+threshold:
+  method: best_f1                 # percentile | best_f1 | target_fpr
+  percentile: 95                  # used when method = percentile
+  target_fpr: 0.05                # used when method = target_fpr
+
+scalability:
+  enable: false
+  row_counts: [25000, 50000, 100000, 200000]
+
+logging:
+  level: INFO
+  dir: outputs/logs
